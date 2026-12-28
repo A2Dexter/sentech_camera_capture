@@ -1,0 +1,39 @@
+camera:
+  serial: "26GE182"
+  mac: "d4:7c:44:31:d9:f7"
+  exposure:
+    time: 2000
+  gain:
+    value: 0
+  capture:
+    flush_timeout_ms: 50
+    read_timeout_ms: 12000
+    max_retries: 7
+
+save:
+  dir: captures
+
+mqtt:
+  broker: "127.0.0.1"
+  port: 1883
+  trigger_topic: "top_camera/capture/trigger"
+  ack_topic: "top_camera/capture/ack"
+  result_topic: "top_camera/capture/result"
+
+socket:
+  host: "0.0.0.0"
+  port: 9100
+
+triggers:
+  mqtt: true
+  socket: true
+  di:
+    enabled: false
+    line: Line0
+    activation: RisingEdge
+    timeout_s: 10
+    reply_mqtt: false
+    reply_socket: false
+
+log:
+  dir: logs
